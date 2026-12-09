@@ -64,6 +64,9 @@ class Run {
 		var dst = dir + "/wii-toolchain.xml";
 		var native = haxe.io.Path.normalize(haxe.io.Path.addTrailingSlash(me) + "native");
 		var xml = StringTools.replace(File.getContent(haxe.io.Path.addTrailingSlash(me) + "toolchain/wii-toolchain.xml"), "@WII_NATIVE@", native);
+		var compat = !containsText(haxe.io.Path.addTrailingSlash(hx) + "include", "IsNull(");
+		xml = StringTools.replace(xml, "@WII_COMPAT_FLAG@", compat ? '<flag value="-include" /><flag value="' + native + '/include/hxwii_compat.h" />' : "");
+		if (compat) Sys.println("hxcpp has no hx::IsNull, compat header enabled");
 		File.saveContent(dst, xml);
 		Sys.println("toolchain installed at " + dst);
 	}
@@ -94,6 +97,17 @@ class Run {
 		}
 		var dol = elf.substr(0, elf.length - 4) + ".dol";
 		Sys.exit(Sys.command(dk + "/tools/bin/elf2dol", [elf, dol]));
+	}
+
+	static function containsText(dir:String, needle:String):Bool {
+		if (!FileSystem.exists(dir)) return false;
+		for (f in FileSystem.readDirectory(dir)) {
+			var p = dir + "/" + f;
+			if (FileSystem.isDirectory(p)) {
+				if (containsText(p, needle)) return true;
+			} else if (StringTools.endsWith(f, ".h") && File.getContent(p).indexOf(needle) != -1) return true;
+		}
+		return false;
 	}
 
 	static function findElf(dir:String):String {
