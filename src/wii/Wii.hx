@@ -1,5 +1,6 @@
 package wii;
 
+@:build(wii.Setup.build())
 @:include("hxwii.h")
 @:native("hxwii")
 extern class Wii {
