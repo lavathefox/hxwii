@@ -13,6 +13,7 @@
 		<flag value="-mcpu=750" />
 		<flag value="-meabi" />
 		<flag value="-mhard-float" />
+		<flag value="-I${HXCPP}/include" />
 		<flag value="-DGEKKO" />
 		<flag value="-D__wii__" />
 		<flag value="-DHX_WII" />
