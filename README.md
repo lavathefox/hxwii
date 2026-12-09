@@ -1,10 +1,10 @@
-# hxwii
+# wii-haxe
 
 Experimental Haxe/Haxelib support for the Nintendo Wii, using hxcpp and devkitPPC (libogc).
 
 ## Requirements
 
-- Haxe 4.3+ and hxcpp (`haxelib install hxcpp`)
+- Haxe 4.3.2 and hxcpp 4.3.2 (`haxelib install hxcpp 4.3.2`), the versions need to match
 - devkitPro with devkitPPC, libogc and wii-dev (`dkp-pacman -S wii-dev`)
 - `DEVKITPRO` set to your install path (defaults to `/opt/devkitpro`)
 
@@ -31,7 +31,7 @@ You get an `.elf` and a `.dol` in `bin/`, which run on the Homebrew Channel or i
 As a submodule:
 
 ```
-git submodule add https://github.com/SEU_USUARIO/wii-haxe wii-haxe
+git submodule add https://github.com/YOUR_USERNAME/wii-haxe wii-haxe
 haxelib dev wii-haxe wii-haxe
 ```
 
