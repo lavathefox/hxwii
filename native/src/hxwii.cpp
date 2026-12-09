@@ -30,7 +30,7 @@ namespace hxwii {
 	}
 
 	void print(::String text) {
-		printf("%s", text.__s);
+		printf("%s", text.utf8_str());
 	}
 
 	void update() {
