@@ -1,4 +1,4 @@
-# wii-haxe
+# hxwii
 
 Experimental Haxe/Haxelib support for the Nintendo Wii, using hxcpp and devkitPPC (libogc).
 
