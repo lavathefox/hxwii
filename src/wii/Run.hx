@@ -22,7 +22,7 @@ class Run {
 		Sys.println("wii-haxe 0.1.0");
 		Sys.println("  haxelib run wii-haxe doctor");
 		Sys.println("  haxelib run wii-haxe setup");
-		Sys.println("  haxelib run wii-haxe init <nome>");
+		Sys.println("  haxelib run wii-haxe init <name>");
 		Sys.println("  haxelib run wii-haxe build [build.hxml]");
 	}
 
@@ -45,25 +45,25 @@ class Run {
 	static function doctor() {
 		var dk = devkitpro();
 		var ppc = dk + "/devkitPPC/bin/powerpc-eabi-g++" + (Sys.systemName() == "Windows" ? ".exe" : "");
-		Sys.println("DEVKITPRO: " + dk + (FileSystem.exists(dk) ? " [ok]" : " [faltando]"));
-		Sys.println("devkitPPC: " + (FileSystem.exists(ppc) ? "[ok]" : "[faltando]"));
-		Sys.println("libogc: " + (FileSystem.exists(dk + "/libogc/include/gccore.h") ? "[ok]" : "[faltando]"));
-		Sys.println("elf2dol: " + (FileSystem.exists(dk + "/tools/bin/elf2dol") || FileSystem.exists(dk + "/tools/bin/elf2dol.exe") ? "[ok]" : "[faltando]"));
-		Sys.println("hxcpp: " + (libPath("hxcpp") != "" ? "[ok]" : "[faltando]"));
-		Sys.println("haxe: " + (has("haxe") ? "[ok]" : "[faltando]"));
+		Sys.println("DEVKITPRO: " + dk + (FileSystem.exists(dk) ? " [ok]" : " [missing]"));
+		Sys.println("devkitPPC: " + (FileSystem.exists(ppc) ? "[ok]" : "[missing]"));
+		Sys.println("libogc: " + (FileSystem.exists(dk + "/libogc/include/gccore.h") ? "[ok]" : "[missing]"));
+		Sys.println("elf2dol: " + (FileSystem.exists(dk + "/tools/bin/elf2dol") || FileSystem.exists(dk + "/tools/bin/elf2dol.exe") ? "[ok]" : "[missing]"));
+		Sys.println("hxcpp: " + (libPath("hxcpp") != "" ? "[ok]" : "[missing]"));
+		Sys.println("haxe: " + (has("haxe") ? "[ok]" : "[missing]"));
 	}
 
 	static function setup() {
 		var hx = libPath("hxcpp");
 		var me = libPath("wii-haxe");
 		if (hx == "" || me == "") {
-			Sys.println("hxcpp ou wii-haxe nao encontrados no haxelib");
+			Sys.println("hxcpp or wii-haxe not found in haxelib");
 			Sys.exit(1);
 		}
 		var dir = haxe.io.Path.addTrailingSlash(hx) + "toolchain";
 		var dst = dir + "/wii-toolchain.xml";
 		File.copy(haxe.io.Path.addTrailingSlash(me) + "toolchain/wii-toolchain.xml", dst);
-		Sys.println("toolchain instalada em " + dst);
+		Sys.println("toolchain installed at " + dst);
 	}
 
 	static function init(name:String) {
@@ -73,13 +73,13 @@ class Run {
 		if (!FileSystem.exists(name + "/src")) FileSystem.createDirectory(name + "/src");
 		File.copy(src + "build.hxml", name + "/build.hxml");
 		File.copy(src + "Main.hx", name + "/src/Main.hx");
-		Sys.println("projeto criado em " + name);
+		Sys.println("project created in " + name);
 	}
 
 	static function build(args:Array<String>) {
 		var hxml = args.length > 0 ? args[0] : "build.hxml";
 		if (!FileSystem.exists(hxml)) {
-			Sys.println(hxml + " nao encontrado");
+			Sys.println(hxml + " not found");
 			Sys.exit(1);
 		}
 		var code = Sys.command("haxe", [hxml, "-lib", "wii-haxe", "-D", "wii", "-D", "toolchain=wii", "-D", "HXCPP_M32", "-D", "no-compilation=0"]);
@@ -87,7 +87,7 @@ class Run {
 		var dk = devkitpro();
 		var elf = findElf("bin");
 		if (elf == null) {
-			Sys.println("elf nao encontrado em bin/");
+			Sys.println("no .elf found in bin/");
 			Sys.exit(1);
 		}
 		var dol = elf.substr(0, elf.length - 4) + ".dol";

@@ -4,11 +4,11 @@ import wii.Button;
 class Main {
 	static function main() {
 		Wii.init();
-		Wii.print("Haxe no Nintendo Wii\n");
-		Wii.print("Aperte A para mensagem, HOME para sair\n");
+		Wii.print("Haxe on Nintendo Wii\n");
+		Wii.print("Press A to print, HOME to exit\n");
 		while (!Wii.exitRequested()) {
 			Wii.update();
-			if (Wii.pressed(Button.A)) Wii.print("A pressionado\n");
+			if (Wii.pressed(Button.A)) Wii.print("A pressed\n");
 			if (Wii.pressed(Button.HOME)) break;
 			Wii.vsync();
 		}

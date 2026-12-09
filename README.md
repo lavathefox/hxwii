@@ -1,14 +1,14 @@
 # wii-haxe
 
-Suporte experimental de Haxe e Haxelib para Nintendo Wii via hxcpp e devkitPPC (libogc).
+Experimental Haxe/Haxelib support for the Nintendo Wii, using hxcpp and devkitPPC (libogc).
 
-## Requisitos
+## Requirements
 
-- Haxe 4.3+ e hxcpp (`haxelib install hxcpp`)
-- devkitPro com devkitPPC, libogc e wii-dev (`dkp-pacman -S wii-dev`)
-- Variavel `DEVKITPRO` apontando para a instalacao (padrao `/opt/devkitpro`)
+- Haxe 4.3+ and hxcpp (`haxelib install hxcpp`)
+- devkitPro with devkitPPC, libogc and wii-dev (`dkp-pacman -S wii-dev`)
+- `DEVKITPRO` set to your install path (defaults to `/opt/devkitpro`)
 
-## Instalacao
+## Install
 
 ```
 haxelib git wii-haxe https://github.com/SEU_USUARIO/wii-haxe
@@ -16,35 +16,35 @@ haxelib run wii-haxe setup
 haxelib run wii-haxe doctor
 ```
 
-## Uso
+## Usage
 
 ```
-haxelib run wii-haxe init MeuJogo
-cd MeuJogo
+haxelib run wii-haxe init MyGame
+cd MyGame
 haxelib run wii-haxe build
 ```
 
-O resultado fica em `bin/` como `.elf` e `.dol`, pronto para o Homebrew Channel ou Dolphin.
+You get an `.elf` and a `.dol` in `bin/`, which run on the Homebrew Channel or in Dolphin.
 
-## Usar no repositorio do mod
+## Using it in another repo
 
-Como submodulo:
+As a submodule:
 
 ```
 git submodule add https://github.com/SEU_USUARIO/wii-haxe wii-haxe
 haxelib dev wii-haxe wii-haxe
 ```
 
-Ou direto pelo `haxelib git` como acima, e adicione `-lib wii-haxe -D wii -D toolchain=wii` ao `.hxml` do projeto.
+Then add `-lib wii-haxe -D wii -D toolchain=wii` to your `.hxml`.
 
-## Estrutura
+## Layout
 
-- `haxelib.json`, `include.xml`: definicao da biblioteca e flags de link
-- `toolchain/wii-toolchain.xml`: toolchain hxcpp para powerpc-eabi
-- `src/wii/`: API Haxe (`Wii`, `Button`) e comando `haxelib run`
-- `native/`: ponte C++ para libogc/wiiuse
-- `template/`: projeto inicial
+- `haxelib.json`, `include.xml`: library definition and link flags
+- `toolchain/wii-toolchain.xml`: hxcpp toolchain for powerpc-eabi
+- `src/wii/`: Haxe API (`Wii`, `Button`) and the `haxelib run` entry point
+- `native/`: C++ glue for libogc/wiiuse
+- `template/`: starter project
 
-## Limitacoes
+## Limitations
 
-Experimental. O runtime do hxcpp ainda precisa de ajustes para PowerPC big-endian e libogc (sem sockets, threads e sistema de arquivos completos). Um build do Psych Engine inteiro (OpenFL/Lime/HaxeFlixel) nao e suportado; esta biblioteca cobre Haxe puro com hxcpp.
+Work in progress. hxcpp's runtime still needs some patching for big-endian PowerPC and libogc (no full sockets, threads or filesystem). Full OpenFL/Lime/HaxeFlixel projects won't build, this only covers plain Haxe on hxcpp.
