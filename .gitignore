@@ -1,0 +1,7 @@
+bin/
+ci-test/
+obj/
+*.elf
+*.dol
+*.zip
+.DS_Store
