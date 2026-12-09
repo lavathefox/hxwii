@@ -1,0 +1,8 @@
+-cp src
+-main Main
+-lib wii-haxe
+-D wii
+-D toolchain=wii
+-D HXCPP_M32
+-D static_link
+-cpp bin

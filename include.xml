@@ -1,0 +1,13 @@
+<xml>
+	<set name="HXWII_PATH" value="${haxelib:wii-haxe}" />
+	<files id="haxe">
+		<compilerflag value="-I${HXWII_PATH}/native/include" />
+		<file name="${HXWII_PATH}/native/src/hxwii.cpp" />
+	</files>
+	<target id="haxe">
+		<lib name="-lwiiuse" />
+		<lib name="-lbte" />
+		<lib name="-logc" />
+		<lib name="-lm" />
+	</target>
+</xml>

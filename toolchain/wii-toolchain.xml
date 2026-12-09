@@ -1,0 +1,63 @@
+<xml>
+	<set name="DEVKITPRO" value="/opt/devkitpro" unless="DEVKITPRO" />
+	<set name="DEVKITPPC" value="${DEVKITPRO}/devkitPPC" unless="DEVKITPPC" />
+	<set name="HXCPP_M32" value="1" />
+	<set name="HXCPP_CPP11" value="1" />
+	<set name="HXCPP_BIG_ENDIAN" value="1" />
+	<set name="WII_MACHINE" value="-mrvl -mcpu=750 -meabi -mhard-float" />
+
+	<compiler id="wii" exe="powerpc-eabi-g++">
+		<exe name="${DEVKITPPC}/bin/powerpc-eabi-g++" />
+		<flag value="-c" />
+		<flag value="-mrvl" />
+		<flag value="-mcpu=750" />
+		<flag value="-meabi" />
+		<flag value="-mhard-float" />
+		<flag value="-DGEKKO" />
+		<flag value="-D__wii__" />
+		<flag value="-DHX_WII" />
+		<flag value="-DHXCPP_BIG_ENDIAN" />
+		<flag value="-O2" unless="debug" />
+		<flag value="-g" if="debug" />
+		<flag value="-ffunction-sections" />
+		<flag value="-fdata-sections" />
+		<flag value="-fno-stack-protector" />
+		<flag value="-I${DEVKITPRO}/libogc/include" />
+		<flag value="-I${DEVKITPRO}/portlibs/ppc/include" />
+		<flag value="-I${DEVKITPRO}/portlibs/wii/include" />
+		<cppflag value="-std=gnu++17" />
+		<cppflag value="-fexceptions" />
+		<objdir value="obj/wii" />
+		<outflag value="-o" />
+		<ext value=".o" />
+		<getversion value="${DEVKITPPC}/bin/powerpc-eabi-g++ -dumpversion" />
+	</compiler>
+
+	<linker id="exe" exe="powerpc-eabi-g++">
+		<exe name="${DEVKITPPC}/bin/powerpc-eabi-g++" />
+		<fromfile value="@" if="GCC_FROMFILE" />
+		<flag value="-mrvl" />
+		<flag value="-mcpu=750" />
+		<flag value="-meabi" />
+		<flag value="-mhard-float" />
+		<flag value="-Wl,--gc-sections" />
+		<flag value="-L${DEVKITPRO}/libogc/lib/wii" />
+		<flag value="-L${DEVKITPRO}/portlibs/ppc/lib" />
+		<flag value="-L${DEVKITPRO}/portlibs/wii/lib" />
+		<ext value=".elf" />
+		<outflag value="-o" />
+	</linker>
+
+	<linker id="static_link" exe="powerpc-eabi-ar">
+		<exe name="${DEVKITPPC}/bin/powerpc-eabi-ar" />
+		<flag value="-r" />
+		<ext value=".a" />
+		<outflag value="" />
+	</linker>
+
+	<linker id="dll" exe="powerpc-eabi-g++">
+		<exe name="${DEVKITPPC}/bin/powerpc-eabi-g++" />
+		<ext value=".elf" />
+		<outflag value="-o" />
+	</linker>
+</xml>

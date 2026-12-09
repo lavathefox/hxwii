@@ -1,0 +1,15 @@
+{
+	"name": "wii-haxe",
+	"url": "https://github.com/SEU_USUARIO/wii-haxe",
+	"license": "MIT",
+	"tags": ["wii", "nintendo", "hxcpp", "devkitppc", "libogc", "homebrew", "cpp"],
+	"description": "Suporte experimental de Haxe e Haxelib para Nintendo Wii via hxcpp e devkitPPC.",
+	"version": "0.1.0",
+	"releasenote": "Primeira versao.",
+	"classPath": "src",
+	"main": "wii.Run",
+	"contributors": ["SEU_USUARIO"],
+	"dependencies": {
+		"hxcpp": ""
+	}
+}
