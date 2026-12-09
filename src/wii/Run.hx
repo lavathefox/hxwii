@@ -62,7 +62,9 @@ class Run {
 		}
 		var dir = haxe.io.Path.addTrailingSlash(hx) + "toolchain";
 		var dst = dir + "/wii-toolchain.xml";
-		File.copy(haxe.io.Path.addTrailingSlash(me) + "toolchain/wii-toolchain.xml", dst);
+		var native = haxe.io.Path.normalize(haxe.io.Path.addTrailingSlash(me) + "native");
+		var xml = StringTools.replace(File.getContent(haxe.io.Path.addTrailingSlash(me) + "toolchain/wii-toolchain.xml"), "@WII_NATIVE@", native);
+		File.saveContent(dst, xml);
 		Sys.println("toolchain installed at " + dst);
 	}
 
