@@ -1,4 +1,4 @@
-# wii-haxe
+# hxwii
 
 Experimental Haxe/Haxelib support for the Nintendo Wii, using hxcpp and devkitPPC (libogc).
 
@@ -11,7 +11,7 @@ Experimental Haxe/Haxelib support for the Nintendo Wii, using hxcpp and devkitPP
 ## Install
 
 ```
-haxelib git wii-haxe https://github.com/SEU_USUARIO/wii-haxe
+haxelib git wii-haxe https://github.com/lavathefox/hxwii
 haxelib run wii-haxe setup
 haxelib run wii-haxe doctor
 ```
@@ -31,7 +31,7 @@ You get an `.elf` and a `.dol` in `bin/`, which run on the Homebrew Channel or i
 As a submodule:
 
 ```
-git submodule add https://github.com/YOUR_USERNAME/wii-haxe wii-haxe
+git submodule add https://github.com/lavathefox/hxwii wii-haxe
 haxelib dev wii-haxe wii-haxe
 ```
 
