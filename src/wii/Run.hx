@@ -82,7 +82,7 @@ class Run {
 			Sys.println(hxml + " not found");
 			Sys.exit(1);
 		}
-		var code = Sys.command("haxe", [hxml, "-lib", "wii-haxe", "-D", "wii", "-D", "toolchain=wii", "-D", "HXCPP_M32", "-D", "no-compilation=0"]);
+		var code = Sys.command("haxe", [hxml]);
 		if (code != 0) Sys.exit(code);
 		var dk = devkitpro();
 		var elf = findElf("bin");
