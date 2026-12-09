@@ -14,6 +14,9 @@
 		<flag value="-meabi" />
 		<flag value="-mhard-float" />
 		<flag value="-I${HXCPP}/include" />
+		<flag value="-I@WII_NATIVE@/include" />
+		<flag value="-Wno-invalid-offsetof" />
+		<flag value="-Wno-deprecated-declarations" />
 		<flag value="-DGEKKO" />
 		<flag value="-D__wii__" />
 		<flag value="-DHX_WII" />
